@@ -1,0 +1,15 @@
+# Сборка
+node_modules/
+dist/
+
+# Локальные настройки Claude Code
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Секреты
+.env
+.env.*
+
+# ОС
+.DS_Store
+Thumbs.db

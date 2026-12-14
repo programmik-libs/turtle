@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Черепашка: домик</title>
+  </head>
+  <body>
+    <h1>Домик</h1>
+    <p>Сначала собери пакет: <code>pnpm build</code>. Потом открой эту страницу через сервер.</p>
+    <script type="module">
+      import turtle from "../dist/index.js";
+
+      // Стены
+      turtle.color("brown", "orange");
+      turtle.penSize(4);
+      turtle.beginFill();
+      for (let i = 0; i < 4; i++) {
+        turtle.forward(120);
+        turtle.left(90);
+      }
+      turtle.endFill();
+
+      // Крыша
+      turtle.goTo(0, 120);
+      turtle.color("darkred", "red");
+      turtle.beginFill();
+      turtle.goTo(60, 190);
+      turtle.goTo(120, 120);
+      turtle.endFill();
+
+      // Солнце рисует вторая черепашка
+      const sun = new turtle.Turtle();
+      sun.penUp();
+      sun.goTo(-150, 160);
+      sun.dot(60, "gold");
+      sun.hideTurtle();
+
+      turtle.penUp();
+      turtle.goTo(60, -40);
+      turtle.write("Мой дом", false, "center", ["Arial", 16, "bold"]);
+      turtle.shape("turtle");
+    </script>
+  </body>
+</html>

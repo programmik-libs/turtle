@@ -1,0 +1,39 @@
+# Публикация в npm по тегу вида v0.1.0, без токенов: npm доверяет этому файлу (trusted publishing)
+# и сам добавляет к версии отметку, из какого коммита она собрана. Имя файла записано в настройках
+# пакета на npmjs.com, не переименовывай его. Перед публикацией prepublishOnly запускает проверки.
+name: publish
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Версия тега совпадает с package.json
+        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - name: Версии ещё нет в npm
+        id: fresh
+        run: |
+          if npm view "$(node -p 'const p = require("./package.json"); `${p.name}@${p.version}`')" version; then
+            echo "Эта версия уже опубликована, пропускаю."
+          else
+            echo "publish=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.fresh.outputs.publish == 'yes'
+        run: pnpm install --frozen-lockfile
+      - if: steps.fresh.outputs.publish == 'yes'
+        run: npm install -g npm@latest
+      - if: steps.fresh.outputs.publish == 'yes'
+        run: npm publish
