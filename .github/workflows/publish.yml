@@ -1,6 +1,8 @@
-# Публикация в npm по тегу вида v0.1.0, без токенов: npm доверяет этому файлу (trusted publishing)
-# и сам добавляет к версии отметку, из какого коммита она собрана. Имя файла записано в настройках
-# пакета на npmjs.com, не переименовывай его. Перед публикацией prepublishOnly запускает проверки.
+# Публикация в npm по тегу вида v0.1.0, без токенов: npm доверяет этому файлу и окружению npm
+# (trusted publishing) и сам отмечает у версии, из какого коммита она собрана. Имя файла и окружения
+# записаны в настройках пакета на npmjs.com, не переименовывай их. Окружение npm ждёт одобрения
+# владельца репозитория. Кэша здесь нет нарочно: публикация собирается с чистого листа.
+# Перед публикацией prepublishOnly запускает проверки и сборку.
 name: publish
 
 on:
@@ -9,15 +11,20 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
   publish:
     runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
     steps:
-      - uses: actions/checkout@v5
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org

@@ -1,0 +1,8 @@
+# Раз в месяц предлагает обновить actions в .github/workflows: pull request с новым коммитом.
+# Принимать его или нет, решает владелец.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
