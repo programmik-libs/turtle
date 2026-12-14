@@ -1,6 +1,5 @@
-# Сборка
+# Зависимости. Сборка dist/ лежит в репозитории: пакет ставят прямо с GitHub по тегу.
 node_modules/
-dist/
 
 # Локальные настройки Claude Code
 .claude/settings.local.json

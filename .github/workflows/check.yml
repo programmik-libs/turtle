@@ -1,11 +1,15 @@
-# Проверка на каждый push в main и на каждый pull request. Pull request из чужой копии репозитория
-# работает без секретов и только с правом чтения. Сторонние actions закреплены на коммите, чтобы их
-# нельзя было подменить. Обновляет их Dependabot.
+# Проверка на каждый push в main, на теги версий и на каждый pull request. Pull request из чужой
+# копии репозитория работает без секретов и только с правом чтения. Сторонние actions закреплены
+# на коммите, чтобы их нельзя было подменить. Обновляет их Dependabot.
+#
+# Пакет ставят прямо отсюда по тегу, поэтому собранный dist/ лежит в репозитории. Проверка
+# пересобирает его и падает, если он не совпал с закоммиченным.
 name: check
 
 on:
   push:
     branches: [main]
+    tags: ["v*.*.*"]
   pull_request:
 
 permissions:
@@ -28,3 +32,13 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm build
+      - name: dist совпадает с исходниками
+        run: |
+          if [ -n "$(git status --porcelain -- dist)" ]; then
+            git status --short -- dist
+            echo "dist устарел: запусти pnpm build и закоммить dist."
+            exit 1
+          fi
+      - name: Версия тега совпадает с package.json
+        if: startsWith(github.ref, 'refs/tags/')
+        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"

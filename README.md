@@ -6,11 +6,13 @@
 
 ## Как подключить
 
-Прямо на странице, без установки:
+Пакет раздаётся прямо с GitHub, версия — тег вида `v0.1.0`. В npm его пока нет. Если там появится `@programmik/turtle`, это не наш пакет, пока об этом не написано здесь.
+
+Прямо на странице, без установки, через jsDelivr:
 
 ```html
 <script type="module">
-  import turtle from "https://esm.sh/@programmik/turtle"
+  import turtle from "https://cdn.jsdelivr.net/gh/programmik-libs/turtle@v0.1.0/dist/index.js"
 
   turtle.forward(100)
   turtle.left(90)
@@ -18,11 +20,13 @@
 </script>
 ```
 
-Через npm, если у проекта есть сборщик, например Vite:
+В проект со сборщиком, например Vite. Подойдут npm, pnpm и yarn:
 
 ```
-npm install @programmik/turtle
+npm install github:programmik-libs/turtle#v0.1.0
 ```
+
+Пакет встанет под своим именем, и программа пишет как обычно:
 
 ```js
 import turtle from "@programmik/turtle"
@@ -86,7 +90,9 @@ pnpm test
 pnpm build
 ```
 
-Пример страницы — `examples/index.html`: соберите пакет и откройте папку через любой локальный сервер. Новая версия уходит в npm по тегу `vX.Y.Z`, он должен совпасть с версией в `package.json`. Публикует GitHub Actions, `.github/workflows/publish.yml`, без токенов: npm доверяет этому файлу и отмечает у версии, из какого коммита она собрана. Публикация ждёт одобрения владельца. Об уязвимостях — см. `SECURITY.md`.
+Пример страницы — `examples/index.html`: соберите пакет и откройте папку через любой локальный сервер.
+
+Собранный `dist/` лежит в репозитории, потому что пакет ставят прямо отсюда. После правки в `src/` запустите `pnpm build` и закоммитьте `dist/` вместе с ней: проверка на GitHub пересобирает его и падает, если он не совпал. Новая версия — это версия в `package.json` и тег `vX.Y.Z` с тем же номером. Об уязвимостях — см. `SECURITY.md`.
 
 ## Лицензия
 
@@ -100,7 +106,7 @@ Turtle graphics for JavaScript in the browser, like Python's `turtle`: the same 
 
 ```html
 <script type="module">
-  import turtle from "https://esm.sh/@programmik/turtle"
+  import turtle from "https://cdn.jsdelivr.net/gh/programmik-libs/turtle@v0.1.0/dist/index.js"
 
   turtle.forward(100)
   turtle.left(90)
@@ -108,7 +114,9 @@ Turtle graphics for JavaScript in the browser, like Python's `turtle`: the same 
 </script>
 ```
 
-Or `npm install @programmik/turtle` and `import turtle from "@programmik/turtle"` with any bundler.
+Or, with any bundler, `npm install github:programmik-libs/turtle#v0.1.0` (pnpm and yarn work too) and `import turtle from "@programmik/turtle"`.
+
+The package is served straight from GitHub: a version is a tag like `v0.1.0`. It isn't on npm yet. If `@programmik/turtle` shows up on npm, it isn't ours unless this page says so.
 
 - The turtle draws on `<canvas id="turtle">` if the page has one, otherwise it adds its own canvas at the end of the page. The field is 600 by 500 steps, (0, 0) is the centre, and y goes up.
 - The program runs at once, and the drawing plays back move by move. `turtle.speed(0)` draws without movement.
